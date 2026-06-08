@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pondok Pesantren Al-Hidayah</title>
+  <meta name="description" content="Pondok Pesantren Al-Hidayah - Mencetak Generasi Qurani yang Berakhlak, Berilmu & Berdaya Saing" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --hijau-tua: #1a4731;
+      --hijau: #2d6a4f;
+      --hijau-muda: #40916c;
+      --emas: #c9a84c;
+      --emas-muda: #e9c46a;
+      --krem: #fdf8f0;
+      --putih: #ffffff;
+      --teks-gelap: #1a2e1e;
+      --teks-abu: #4a5568;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--krem); color: var(--teks-gelap); }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      background: var(--hijau-tua);
+      padding: 0 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px; position: sticky; top: 0; z-index: 100;
+      border-bottom: 2px solid var(--emas);
+    }
+    .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .nav-logo-icon {
+      width: 40px; height: 40px; background: var(--emas);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 20px; flex-shrink: 0;
+    }
+    .nav-logo-text { color: var(--putih); font-size: 14px; font-weight: 600; line-height: 1.3; }
+    .nav-logo-text span { display: block; color: var(--emas-muda); font-size: 11px; font-weight: 400; }
+    .nav-menu { display: flex; gap: 4px; }
+    .nav-menu a {
+      color: rgba(255,255,255,0.8); font-size: 13px; padding: 8px 12px;
+      text-decoration: none; border-radius: 6px; transition: all 0.2s; cursor: pointer;
+    }
+    .nav-menu a:hover, .nav-menu a.active {
+      color: var(--emas-muda); background: rgba(255,255,255,0.1);
+    }
+    .hamburger { display: none; background: none; border: none; color: var(--putih); font-size: 22px; cursor: pointer; }
+
+    /* ===== SECTIONS ===== */
+    section { display: none; animation: fadeIn 0.3s ease; }
+    section.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ===== HERO ===== */
+    .hero {
+      background: linear-gradient(150deg, var(--hijau-tua) 0%, var(--hijau) 65%, var(--hijau-muda) 100%);
+      padding: 4rem 2rem 3rem; position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '☪'; position: absolute; top: -30px; right: -30px;
+      font-size: 280px; opacity: 0.05; color: var(--emas); line-height: 1;
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(201,168,76,0.2); border: 1px solid var(--emas);
+      color: var(--emas-muda); padding: 5px 14px; border-radius: 20px;
+      font-size: 12px; margin-bottom: 1.25rem;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      color: var(--putih); font-size: 36px; font-weight: 700;
+      line-height: 1.25; margin-bottom: 0.5rem;
+    }
+    .hero h1 span { color: var(--emas-muda); }
+    .hero-arabic {
+      color: var(--emas); font-size: 22px; margin-bottom: 1.25rem;
+      font-weight: 400; opacity: 0.9; direction: rtl;
+    }
+    .hero p { color: rgba(255,255,255,0.85); font-size: 15px; line-height: 1.75; margin-bottom: 2rem; max-width: 560px; }
+    .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 2rem; max-width: 480px; }
+    .hero-stat {
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 10px; padding: 14px 10px; text-align: center;
+    }
+    .hero-stat .num { color: var(--emas-muda); font-size: 22px; font-weight: 600; }
+    .hero-stat .lab { color: rgba(255,255,255,0.7); font-size: 11px; margin-top: 3px; }
+    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-emas {
+      background: var(--emas); color: var(--hijau-tua);
+      border: none; padding: 14px 28px; border-radius: 8px;
+      font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.2s;
+    }
+    .btn-emas:hover { background: var(--emas-muda); transform: translateY(-1px); }
+    .btn-outline {
+      background: transparent; color: var(--putih);
+      border: 1.5px solid rgba(255,255,255,0.5); padding: 14px 28px; border-radius: 8px;
+      font-size: 14px; cursor: pointer; transition: all 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--putih); background: rgba(255,255,255,0.1); }
+    .hero-img {
+      margin-top: 2.5rem; border-radius: 16px; overflow: hidden;
+      border: 2px solid rgba(201,168,76,0.4);
+      background: rgba(255,255,255,0.08);
+      height: 260px; display: flex; align-items: center; justify-content: center;
+    }
+    .hero-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .hero-img-placeholder { text-align: center; color: rgba(255,255,255,0.4); }
+    .hero-img-placeholder i { font-size: 52px; display: block; margin-bottom: 10px; }
+    .hero-img-placeholder span { font-size: 13px; }
+
+    /* ===== UNGGULAN ===== */
+    .unggulan { padding: 3rem 2rem; background: var(--krem); }
+    .sec-header { text-align: center; margin-bottom: 2rem; }
+    .sec-badge {
+      display: inline-block; background: rgba(45,106,79,0.1);
+      color: var(--hijau); padding: 5px 16px; border-radius: 20px;
+      font-size: 12px; font-weight: 500; margin-bottom: 0.75rem;
+      border: 1px solid rgba(45,106,79,0.2);
+    }
+    .sec-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px; color: var(--teks-gelap); margin-bottom: 0.75rem;
+    }
+    .sec-header h2 span { color: var(--hijau); }
+    .sec-divider { display: flex; align-items: center; justify-content: center; gap: 10px; }
+    .sec-divider .line { height: 1px; width: 50px; background: var(--emas); }
+    .sec-divider .diamond { width: 8px; height: 8px; background: var(--emas); transform: rotate(45deg); }
+    .unggulan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 2rem; }
+    .ung-card {
+      background: var(--putih); border-radius: 14px; padding: 1.5rem;
+      border: 1px solid rgba(45,106,79,0.12); text-align: center;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .ung-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(45,106,79,0.12); }
+    .ung-card i { font-size: 32px; color: var(--hijau); display: block; margin-bottom: 12px; }
+    .ung-card h3 { font-size: 14px; font-weight: 600; color: var(--teks-gelap); margin-bottom: 6px; }
+    .ung-card p { font-size: 13px; color: var(--teks-abu); line-height: 1.6; }
+
+    /* ===== PROFIL ===== */
+    .profil-wrap { padding: 3rem 2rem; }
+    .profil-card {
+      background: var(--putih); border-radius: 14px; padding: 1.5rem;
+      border: 1px solid rgba(45,106,79,0.15); margin-bottom: 16px;
+    }
+    .profil-card h3 {
+      color: var(--hijau); font-size: 15px; font-weight: 600;
+      margin-bottom: 0.75rem; display: flex; align-items: center; gap: 8px;
+    }
+    .profil-card h3 i { color: var(--emas); }
+    .profil-card p { font-size: 14px; color: var(--teks-abu); line-height: 1.75; }
+    .vm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .vm-card { background: var(--hijau-tua); border-radius: 12px; padding: 1.25rem; }
+    .vm-card h4 { color: var(--emas-muda); font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+    .vm-card p { color: rgba(255,255,255,0.85); font-size: 13px; line-height: 1.65; }
+    .data-lembaga {
+      background: rgba(45,106,79,0.06); border-radius: 14px; padding: 1.5rem;
+      border-left: 4px solid var(--emas);
+    }
+    .data-lembaga h3 { color: var(--hijau); font-size: 15px; font-weight: 600; margin-bottom: 14px; }
+    .data-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 8px 0; border-bottom: 1px solid rgba(0,0,0,0.06); font-size: 14px;
+    }
+    .data-row:last-child { border-bottom: none; }
+    .data-row .label { color: var(--teks-abu); }
+    .data-row .value { font-weight: 500; color: var(--teks-gelap); }
+
+    /* ===== PROGRAM ===== */
+    .program-wrap { padding: 3rem 2rem; }
+    .program-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 2rem; }
+    .prog-card {
+      background: var(--putih); border-radius: 14px; padding: 1.5rem;
+      border: 1px solid rgba(45,106,79,0.15); border-top: 4px solid var(--hijau);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .prog-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(45,106,79,0.12); }
+    .prog-icon {
+      width: 48px; height: 48px; background: rgba(45,106,79,0.1);
+      border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 12px;
+    }
+    .prog-icon i { font-size: 22px; color: var(--hijau); }
+    .prog-card h3 { font-size: 15px; font-weight: 600; color: var(--teks-gelap); margin-bottom: 8px; }
+    .prog-card p { font-size: 13px; color: var(--teks-abu); line-height: 1.65; }
+
+    /* ===== BERITA ===== */
+    .berita-wrap { padding: 3rem 2rem; }
+    .berita-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 2rem; }
+    .berita-card {
+      background: var(--putih); border-radius: 14px;
+      border: 1px solid rgba(45,106,79,0.15); overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .berita-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(45,106,79,0.12); }
+    .berita-thumb {
+      height: 140px; background: var(--hijau-muda);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .berita-thumb i { font-size: 40px; color: rgba(255,255,255,0.5); }
+    .berita-body { padding: 1.25rem; }
+    .berita-tag {
+      display: inline-block; background: rgba(45,106,79,0.1); color: var(--hijau);
+      font-size: 11px; padding: 3px 10px; border-radius: 4px; margin-bottom: 8px; font-weight: 500;
+    }
+    .berita-body h3 { font-size: 14px; font-weight: 600; color: var(--teks-gelap); margin-bottom: 6px; line-height: 1.5; }
+    .berita-body p { font-size: 12px; color: var(--teks-abu); }
+    .berita-body .baca {
+      display: inline-flex; align-items: center; gap: 4px; margin-top: 10px;
+      color: var(--hijau); font-size: 13px; font-weight: 500; text-decoration: none;
+    }
+
+    /* ===== PSB ===== */
+    .psb-wrap { padding: 3rem 2rem; }
+    .psb-banner {
+      background: var(--hijau-tua); border-radius: 16px; padding: 2rem;
+      border: 2px solid var(--emas); text-align: center; margin-bottom: 1.5rem;
+      position: relative; overflow: hidden;
+    }
+    .psb-banner::before {
+      content: '☪'; position: absolute; right: -20px; top: -20px;
+      font-size: 150px; opacity: 0.05; color: var(--emas); pointer-events: none;
+    }
+    .psb-tahun { color: var(--emas); font-size: 36px; font-weight: 700; display: block; margin-bottom: 4px; }
+    .psb-banner h3 { color: var(--emas-muda); font-family: 'Playfair Display', serif; font-size: 22px; margin-bottom: 8px; }
+    .psb-banner p { color: rgba(255,255,255,0.8); font-size: 14px; margin-bottom: 1.5rem; line-height: 1.65; }
+    .psb-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 1.5rem; }
+    .psb-step {
+      background: var(--putih); border-radius: 12px; padding: 1.25rem;
+      border: 1px solid rgba(45,106,79,0.15); text-align: center;
+    }
+    .psb-num {
+      width: 36px; height: 36px; background: var(--hijau); color: var(--putih);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 16px; font-weight: 600; margin: 0 auto 10px;
+    }
+    .psb-step h4 { font-size: 13px; font-weight: 600; color: var(--teks-gelap); margin-bottom: 4px; }
+    .psb-step p { font-size: 12px; color: var(--teks-abu); }
+    .syarat-box {
+      background: var(--putih); border-radius: 14px; padding: 1.5rem;
+      border: 1px solid rgba(45,106,79,0.15);
+    }
+    .syarat-box h3 { color: var(--hijau); font-size: 15px; font-weight: 600; margin-bottom: 14px; }
+    .syarat-item {
+      display: flex; align-items: center; gap: 10px; padding: 8px 0;
+      border-bottom: 1px solid rgba(0,0,0,0.05); font-size: 14px; color: var(--teks-abu);
+    }
+    .syarat-item:last-child { border-bottom: none; }
+    .syarat-item i { color: var(--hijau); font-size: 16px; flex-shrink: 0; }
+
+    /* ===== GALERI ===== */
+    .galeri-wrap { padding: 3rem 2rem; }
+    .galeri-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 2rem; }
+    .galeri-item {
+      border-radius: 10px; overflow: hidden; aspect-ratio: 1;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; cursor: pointer;
+    }
+    .galeri-item:first-child { grid-column: span 2; aspect-ratio: 2/1; }
+    .galeri-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .galeri-placeholder {
+      width: 100%; height: 100%; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 8px;
+    }
+    .galeri-placeholder i { font-size: 28px; color: rgba(255,255,255,0.5); }
+    .galeri-placeholder span { font-size: 11px; color: rgba(255,255,255,0.6); }
+    .galeri-caption {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: linear-gradient(transparent, rgba(0,0,0,0.65));
+      color: var(--putih); font-size: 12px; padding: 20px 10px 8px;
+    }
+    .g1 { background: var(--hijau-tua); }
+    .g2 { background: var(--hijau); }
+    .g3 { background: var(--hijau-muda); }
+    .g4 { background: #3d7a5a; }
+    .g5 { background: #2a5a40; }
+    .g6 { background: #4a8a6a; }
+
+    /* ===== KONTAK ===== */
+    .kontak-wrap { padding: 3rem 2rem; }
+    .kontak-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 2rem; }
+    .kontak-info {
+      background: var(--putih); border-radius: 14px; padding: 1.5rem;
+      border: 1px solid rgba(45,106,79,0.15);
+    }
+    .kontak-info h3 { color: var(--hijau); font-size: 15px; font-weight: 600; margin-bottom: 14px; }
+    .kontak-row {
+      display: flex; align-items: flex-start; gap: 12px; padding: 10px 0;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+    .kontak-row:last-child { border-bottom: none; }
+    .kontak-ico {
+      width: 38px; height: 38px; background: rgba(45,106,79,0.1);
+      border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .kontak-ico i { color: var(--hijau); font-size: 17px; }
+    .kontak-row h4 { font-size: 12px; color: var(--teks-abu); margin-bottom: 3px; }
+    .kontak-row p { font-size: 14px; color: var(--teks-gelap); font-weight: 500; line-height: 1.5; }
+    .kontak-map { border-radius: 14px; overflow: hidden; background: var(--putih); border: 1px solid rgba(45,106,79,0.15); }
+    .map-ph {
+      height: 100%; min-height: 200px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 10px;
+      color: var(--teks-abu); background: rgba(45,106,79,0.04);
+    }
+    .map-ph i { font-size: 36px; color: var(--hijau); }
+    .map-ph span { font-size: 13px; }
+    .wa-btn {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      background: #25D366; color: var(--putih); border: none; border-radius: 12px;
+      padding: 16px; font-size: 15px; font-weight: 600; width: 100%; margin-top: 16px;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .wa-btn:hover { background: #1ebe5d; transform: translateY(-1px); }
+    .wa-btn i { font-size: 20px; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--hijau-tua); padding: 2.5rem 2rem;
+      border-top: 2px solid var(--emas);
+    }
+    .footer-inner { max-width: 960px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 2rem; }
+    .footer-brand .logo { color: var(--emas-muda); font-family: 'Playfair Display', serif; font-size: 18px; margin-bottom: 8px; }
+    .footer-brand p { color: rgba(255,255,255,0.6); font-size: 13px; line-height: 1.65; }
+    .footer-col h4 { color: var(--emas-muda); font-size: 13px; font-weight: 600; margin-bottom: 12px; }
+    .footer-col a { display: block; color: rgba(255,255,255,0.6); font-size: 13px; text-decoration: none; margin-bottom: 8px; cursor: pointer; transition: color 0.2s; }
+    .footer-col a:hover { color: var(--emas-muda); }
+    .footer-bottom { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1); text-align: center; color: rgba(255,255,255,0.4); font-size: 12px; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      nav { padding: 0 1.25rem; }
+      .nav-menu { display: none; flex-direction: column; position: absolute; top: 64px; left: 0; right: 0; background: var(--hijau-tua); padding: 1rem; border-bottom: 2px solid var(--emas); gap: 2px; }
+      .nav-menu.open { display: flex; }
+      .nav-menu a { padding: 10px 16px; }
+      .hamburger { display: block; }
+      .hero { padding: 2.5rem 1.25rem 2rem; }
+      .hero h1 { font-size: 28px; }
+      .hero-stats { max-width: 100%; }
+      .hero-btns { flex-direction: column; }
+      .btn-emas, .btn-outline { width: 100%; text-align: center; }
+      .unggulan, .profil-wrap, .program-wrap, .berita-wrap, .psb-wrap, .galeri-wrap, .kontak-wrap { padding: 2.5rem 1.25rem; }
+      .vm-grid { grid-template-columns: 1fr; }
+      .program-grid { grid-template-columns: 1fr; }
+      .berita-grid { grid-template-columns: 1fr; }
+      .psb-steps { grid-template-columns: 1fr 1fr; }
+      .galeri-grid { grid-template-columns: 1fr 1fr; }
+      .galeri-item:first-child { grid-column: span 2; }
+      .kontak-grid { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr; gap: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a class="nav-logo" href="#" onclick="showSection('beranda')">
+    <div class="nav-logo-icon">☪</div>
+    <div class="nav-logo-text">Al-Hidayah<span>Pesantren Modern</span></div>
+  </a>
+  <div class="nav-menu" id="navMenu">
+    <a onclick="showSection('beranda')" class="active" id="nav-beranda">Beranda</a>
+    <a onclick="showSection('profil')" id="nav-profil">Profil</a>
+    <a onclick="showSection('program')" id="nav-program">Program</a>
+    <a onclick="showSection('psb')" id="nav-psb">PSB</a>
+    <a onclick="showSection('berita')" id="nav-berita">Berita</a>
+    <a onclick="showSection('galeri')" id="nav-galeri">Galeri</a>
+    <a onclick="showSection('kontak')" id="nav-kontak">Kontak</a>
+  </div>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <i class="fas fa-bars" id="hamburgerIcon"></i>
+  </button>
+</nav>
+
+<!-- ===== BERANDA ===== -->
+<section id="beranda" class="active">
+  <div class="hero">
+    <div class="hero-badge"><i class="fas fa-star"></i> Pesantren Terpercaya Sejak 1985</div>
+    <h1>Pondok Pesantren<br><span>Al-Hidayah</span></h1>
+    <div class="hero-arabic">بسم الله الرحمن الرحيم</div>
+    <p>Mencetak generasi Islam yang berakhlak mulia, berilmu tinggi, dan siap menghadapi tantangan zaman dengan landasan Al-Qur'an dan Sunnah.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num">1.200+</div><div class="lab">Santri Aktif</div></div>
+      <div class="hero-stat"><div class="num">38th</div><div class="lab">Pengalaman</div></div>
+      <div class="hero-stat"><div class="num">95%</div><div class="lab">Alumni Sukses</div></div>
+    </div>
+    <div class="hero-btns">
+      <button class="btn-emas" onclick="showSection('psb')">Daftar Sekarang</button>
+      <button class="btn-outline" onclick="showSection('profil')">Lihat Profil</button>
+    </div>
+    <div class="hero-img">
+      <!-- Ganti src dengan URL foto pesantren Anda -->
+      <!-- <img src="foto-pesantren.jpg" alt="Pondok Pesantren Al-Hidayah" /> -->
+      <div class="hero-img-placeholder">
+        <i class="fas fa-building"></i>
+        <span>Foto Pesantren (ganti dengan gambar asli)</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="unggulan">
+    <div class="sec-header">
+      <div class="sec-badge">Keunggulan Kami</div>
+      <h2>Mengapa Pilih <span>Al-Hidayah?</span></h2>
+      <div class="sec-divider"><div class="line"></div><div class="diamond"></div><div class="line"></div></div>
+    </div>
+    <div class="unggulan-grid">
+      <div class="ung-card"><i class="fas fa-book-open"></i><h3>Kurikulum Terintegrasi</h3><p>Perpaduan ilmu agama dan ilmu umum yang seimbang dan berkualitas.</p></div>
+      <div class="ung-card"><i class="fas fa-users"></i><h3>Ustadz Berpengalaman</h3><p>Tenaga pengajar lulusan dalam dan luar negeri yang berkompeten.</p></div>
+      <div class="ung-card"><i class="fas fa-mosque"></i><h3>Fasilitas Modern</h3><p>Asrama nyaman, laboratorium, masjid megah, dan fasilitas olahraga.</p></div>
+      <div class="ung-card"><i class="fas fa-trophy"></i><h3>Berprestasi</h3><p>Juara berbagai kompetisi tingkat nasional dan internasional.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROFIL ===== -->
+<section id="profil">
+  <div class="profil-wrap">
+    <div class="sec-header">
+      <div class="sec-badge">Tentang Kami</div>
+      <h2>Profil <span>Pesantren</span></h2>
+      <div class="sec-divider"><div class="line"></div><div class="diamond"></div><div class="line"></div></div>
+    </div>
+    <div style="margin-top: 2rem;">
+      <div class="profil-card">
+        <h3><i class="fas fa-history"></i> Sejarah Singkat</h3>
+        <p>Pondok Pesantren Al-Hidayah didirikan pada tahun 1985 oleh KH. Ahmad Fauzi sebagai lembaga pendidikan Islam yang memadukan ilmu agama dengan ilmu pengetahuan umum. Selama hampir 4 dekade, pesantren ini telah melahirkan ribuan alumni yang tersebar di berbagai penjuru negeri dan dunia.</p>
+      </div>
+      <div class="vm-grid" style="margin-bottom: 16px;">
+        <div class="vm-card"><h4>Visi</h4><p>Menjadi pesantren unggul dalam membentuk generasi Qurani yang berdaya saing global dan berakhlak mulia.</p></div>
+        <div class="vm-card"><h4>Misi</h4><p>Menyelenggarakan pendidikan Islam terpadu yang berakhlak, berilmu, dan berkarya nyata bagi masyarakat.</p></div>
+      </div>
+      <div class="data-lembaga">
+        <h3><i class="fas fa-info-circle" style="margin-right:8px; color:var(--emas);"></i>Data Lembaga</h3>
+        <div class="data-row"><span class="label">Tahun Berdiri</span><span class="value">1985</span></div>
+        <div class="data-row"><span class="label">Status Lembaga</span><span class="value">Swasta Terakreditasi A</span></div>
+        <div class="data-row"><span class="label">Jumlah Santri</span><span class="value">1.200+ Santri</span></div>
+        <div class="data-row"><span class="label">Jumlah Pengajar</span><span class="value">85 Ustadz/Ustadzah</span></div>
+        <div class="data-row"><span class="label">Luas Area</span><span class="value">3,5 Hektar</span></div>
+        <div class="data-row"><span class="label">Lokasi</span><span class="value">Kab. Bogor, Jawa Barat</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROGRAM ===== -->
+<section id="program">
+  <div class="program-wrap">
+    <div class="sec-header">
+      <div class="sec-badge">Pendidikan</div>
+      <h2>Program <span>Unggulan</span></h2>
+      <div class="sec-divider"><div class="line"></div><div class="diamond"></div><div class="line"></div></div>
+    </div>
+    <div class="program-grid">
+      <div class="prog-card">
+        <div class="prog-icon"><i class="fas fa-quran"></i></div>
+        <h3>Tahfidz Al-Qur'an</h3>
+        <p>Program hafalan 30 juz dengan metode mutqin dan muraja'ah harian yang terstruktur dan terbimbing.</p>
+      </div>
+      <div class="prog-card">
+        <div class="prog-icon"><i class="fas fa-graduation-cap"></i></div>
+        <h3>Pendidikan Formal</h3>
+        <p>MTs dan MA terintegrasi kurikulum Kemendikbud dan Kemenag dengan standar nasional.</p>
+      </div>
+      <div class="prog-card">
+        <div class="prog-icon"><i class="fas fa-language"></i></div>
+        <h3>Bahasa Arab & Inggris</h3>
+        <p>Program intensif komunikasi aktif dua bahasa internasional untuk bekal global santri.</p>
+      </div>
+      <div class="prog-card">
+        <div class="prog-icon"><i class="fas fa-laptop-code"></i></div>
+        <h3>Teknologi & Sains</h3>
+        <p>Lab komputer dan sains modern mempersiapkan santri menghadapi era digital.</p>
+      </div>
+      <div class="prog-card">
+        <div class="prog-icon"><i class="fas fa-handshake"></i></div>
+        <h3>Entrepreneurship</h3>
+        <p>Pelatihan wirausaha, koperasi santri, dan kemandirian ekonomi berbasis pesantren.</p>
+      </div>
+      <div class="prog-card">
+        <div class="prog-icon"><i class="fas fa-microphone"></i></div>
+        <h3>Dakwah & Khitabah</h3>
+        <p>Pelatihan ceramah, debat, dan public speaking untuk kader dai masa depan.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BERITA ===== -->
+<section id="berita">
+  <div class="berita-wrap">
+    <div class="sec-header">
+      <div class="sec-badge">Informasi</div>
+      <h2>Berita & <span>Pengumuman</span></h2>
+      <div class="sec-divider"><div class="line"></div><div class="diamond"></div><div class="line"></div></div>
+    </div>
+    <div class="berita-grid">
+      <div class="berita-card">
+        <div class="berita-thumb" style="background: var(--hijau-tua);"><i class="fas fa-trophy"></i></div>
+        <div class="berita-body">
+          <span class="berita-tag">Prestasi</span>
+          <h3>Santri Al-Hidayah Raih Juara 1 MTQ Nasional 2026</h3>
+          <p>5 Mei 2026 · 3 menit baca</p>
+          <a class="baca" href="#">Baca selengkapnya <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="berita-card">
+        <div class="berita-thumb" style="background: var(--hijau);"><i class="fas fa-calendar-alt"></i></div>
+        <div class="berita-body">
+          <span class="berita-tag">Pengumuman</span>
+          <h3>Jadwal PSB Tahun Ajaran 2026/2027 Resmi Dibuka</h3>
+          <p>1 Mei 2026 · 2 menit baca</p>
+          <a class="baca" href="#">Baca selengkapnya <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="berita-card">
+        <div class="berita-thumb" style="background: var(--hijau-muda);"><i class="fas fa-users"></i></div>
+        <div class="berita-body">
+          <span class="berita-tag">Kegiatan</span>
+          <h3>Haflah Akhirussanah dan Wisuda Santri Angkatan ke-38</h3>
+          <p>20 April 2026 · 4 menit baca</p>
+          <a class="baca" href="#">Baca selengkapnya <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="berita-card">
+        <div class="berita-thumb" style="background: #3d7a5a;"><i class="fas fa-flask"></i></div>
+        <div class="berita-body">
+          <span class="berita-tag">Fasilitas</span>
+          <h3>Gedung Laboratorium Sains Baru Diresmikan Hari Ini</h3>
+          <p>10 April 2026 · 2 menit baca</p>
+          <a class="baca" href="#">Baca selengkapnya <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PSB ===== -->
+<section id="psb">
+  <div class="psb-wrap">
+    <div class="sec-header">
+      <div class="sec-badge">Pendaftaran</div>
+      <h2>Penerimaan Santri <span>Baru</span></h2>
+      <div class="sec-divider"><div class="line"></div><div class="diamond"></div><div class="line"></div></div>
+    </div>
+    <div style="margin-top: 2rem;">
+      <div class="psb-banner">
+        <span class="psb-tahun">2026 / 2027</span>
+        <h3>Pendaftaran Dibuka!</h3>
+        <p>Bergabunglah bersama keluarga besar Al-Hidayah dan mulai perjalanan terbaik hidupmu bersama ribuan santri berprestasi.</p>
+        <button class="btn-emas" style="padding: 14px 32px; font-size: 15px;">Daftar Online Sekarang</button>
+      </div>
+      <h3 style="font-size: 16px; font-weight: 600; color: var(--teks-gelap); margin-bottom: 14px;">Alur Pendaftaran</h3>
+      <div class="psb-steps">
+        <div class="psb-step"><div class="psb-num">1</div><h4>Daftar Online</h4><p>Isi formulir pendaftaran di website resmi</p></div>
+        <div class="psb-step"><div class="psb-num">2</div><h4>Upload Berkas</h4><p>Kirim dokumen persyaratan lengkap</p></div>
+        <div class="psb-step"><div class="psb-num">3</div><h4>Tes Seleksi</h4><p>Tes tulis, baca Quran & wawancara</p></div>
+        <div class="psb-step"><div class="psb-num">4</div><h4>Pengumuman</h4><p>Hasil seleksi via WhatsApp & email</p></div>
+      </div>
+      <div class="syarat-box">
+        <h3><i class="fas fa-clipboard-list" style="margin-right:8px; color:var(--emas);"></i>Persyaratan Pendaftaran</h3>
+        <div class="syarat-item"><i class="fas fa-check-circle"></i> Fotokopi ijazah/SKL terlegalisir</div>
+        <div class="syarat-item"><i class="fas fa-check-circle"></i> Fotokopi akta kelahiran</div>
+        <div class="syarat-item"><i class="fas fa-check-circle"></i> Pas foto 3x4 (4 lembar, latar merah)</div>
+        <div class="syarat-item"><i class="fas fa-check-circle"></i> Fotokopi kartu keluarga</div>
+        <div class="syarat-item"><i class="fas fa-check-circle"></i> Surat keterangan sehat dari dokter</div>
+        <div class="syarat-item"><i class="fas fa-check-circle"></i> Surat rekomendasi dari guru/ustadz</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GALERI ===== -->
+<section id="galeri">
+  <div class="galeri-wrap">
+    <div class="sec-header">
+      <div class="sec-badge">Dokumentasi</div>
+      <h2>Galeri <span>Foto</span></h2>
+      <div class="sec-divider"><div class="line"></div><div class="diamond"></div><div class="line"></div></div>
+    </div>
+    <div class="galeri-grid">
+      <!-- Ganti konten setiap .galeri-placeholder dengan tag <img src="..." alt="..."> -->
+      <div class="galeri-item g1"><div class="galeri-placeholder"><i class="fas fa-building"></i><span>Gedung Utama</span></div><div class="galeri-caption">Gedung Utama</div></div>
+      <div class="galeri-item g2"><div class="galeri-placeholder"><i class="fas fa-mosque"></i><span>Masjid</span></div><div class="galeri-caption">Masjid Al-Hidayah</div></div>
+      <div class="galeri-item g3"><div class="galeri-placeholder"><i class="fas fa-chalkboard-teacher"></i><span>Belajar</span></div><div class="galeri-caption">Kegiatan Belajar</div></div>
+      <div class="galeri-item g4"><div class="galeri-placeholder"><i class="fas fa-users"></i><span>Santri</span></div><div class="galeri-caption">Kegiatan Santri</div></div>
+      <div class="galeri-item g5"><div class="galeri-placeholder"><i class="fas fa-trophy"></i><span>Prestasi</span></div><div class="galeri-caption">Prestasi Santri</div></div>
+      <div class="galeri-item g6"><div class="galeri-placeholder"><i class="fas fa-tree"></i><span>Lingkungan</span></div><div class="galeri-caption">Area Pesantren</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== KONTAK ===== -->
+<section id="kontak">
+  <div class="kontak-wrap">
+    <div class="sec-header">
+      <div class="sec-badge">Hubungi Kami</div>
+      <h2>Informasi <span>Kontak</span></h2>
+      <div class="sec-divider"><div class="line"></div><div class="diamond"></div><div class="line"></div></div>
+    </div>
+    <div class="kontak-grid" style="margin-top: 2rem;">
+      <div class="kontak-info">
+        <h3><i class="fas fa-address-book" style="margin-right:8px; color:var(--emas);"></i>Informasi Kontak</h3>
+        <div class="kontak-row">
+          <div class="kontak-ico"><i class="fas fa-map-marker-alt"></i></div>
+          <div><h4>Alamat</h4><p>Jl. KH. Ahmad Fauzi No. 12, Kec. Cibinong, Kab. Bogor, Jawa Barat 16912</p></div>
+        </div>
+        <div class="kontak-row">
+          <div class="kontak-ico"><i class="fas fa-phone-alt"></i></div>
+          <div><h4>Telepon</h4><p>(0251) 8765-4321</p></div>
+        </div>
+        <div class="kontak-row">
+          <div class="kontak-ico"><i class="fas fa-envelope"></i></div>
+          <div><h4>Email</h4><p>info@al-hidayah.ponpes.id</p></div>
+        </div>
+        <div class="kontak-row">
+          <div class="kontak-ico"><i class="fas fa-clock"></i></div>
+          <div><h4>Jam Operasional</h4><p>Senin – Sabtu<br>08.00 – 16.00 WIB</p></div>
+        </div>
+        <button class="wa-btn"><i class="fab fa-whatsapp"></i> Hubungi via WhatsApp</button>
+      </div>
+      <div class="kontak-map">
+        <!-- Ganti dengan embed Google Maps aktual -->
+        <!-- <iframe src="https://maps.google.com/..." width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe> -->
+        <div class="map-ph">
+          <i class="fas fa-map-marked-alt"></i>
+          <span>Google Maps akan tampil di sini</span>
+          <span style="font-size: 12px; color: var(--teks-abu);">Ganti dengan embed Maps</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo">Pondok Pesantren Al-Hidayah</div>
+      <p>Mencetak Generasi Qurani yang Berakhlak,<br>Berilmu & Berdaya Saing Global.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigasi</h4>
+      <a onclick="showSection('beranda')">Beranda</a>
+      <a onclick="showSection('profil')">Profil</a>
+      <a onclick="showSection('program')">Program</a>
+      <a onclick="showSection('psb')">PSB</a>
+      <a onclick="showSection('berita')">Berita</a>
+      <a onclick="showSection('galeri')">Galeri</a>
+      <a onclick="showSection('kontak')">Kontak</a>
+    </div>
+    <div class="footer-col">
+      <h4>Program</h4>
+      <a href="#">Tahfidz Al-Qur'an</a>
+      <a href="#">Pendidikan Formal</a>
+      <a href="#">Bahasa Arab & Inggris</a>
+      <a href="#">Teknologi & Sains</a>
+      <a href="#">Entrepreneurship</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 Pondok Pesantren Al-Hidayah. Semua hak dilindungi.<br>
+    Dibuat dengan ❤ untuk kemajuan pendidikan Islam Indonesia.
+  </div>
+</footer>
+
+<script>
+  function showSection(id) {
+    document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-menu a').forEach(a => a.classList.remove('active'));
+    const sec = document.getElementById(id);
+    const nav = document.getElementById('nav-' + id);
+    if (sec) sec.classList.add('active');
+    if (nav) nav.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    const menu = document.getElementById('navMenu');
+    menu.classList.remove('open');
+    document.getElementById('hamburgerIcon').className = 'fas fa-bars';
+  }
+
+  function toggleMenu() {
+    const menu = document.getElementById('navMenu');
+    const icon = document.getElementById('hamburgerIcon');
+    menu.classList.toggle('open');
+    icon.className = menu.classList.contains('open') ? 'fas fa-times' : 'fas fa-bars';
+  }
+</script>
+</body>
+</html>
